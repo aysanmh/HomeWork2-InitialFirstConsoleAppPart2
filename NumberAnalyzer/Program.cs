@@ -6,12 +6,9 @@ firstNumber = Convert.ToInt32(Console.ReadLine());
 Console.WriteLine("Enter second number:");
 secondNumber = Convert.ToInt32(Console.ReadLine());
 
-Console.WriteLine("Enter third number:");
-thirdNumber = Convert.ToInt32(Console.ReadLine());
-
 
 Statistics statistic = new Statistics();
-Console.WriteLine($"Original Values:\nFirst:{firstNumber}\nSecond:{secondNumber}\nThird:{thirdNumber}.");
+Console.WriteLine($"Original Values:\nFirst:{firstNumber}\nSecond:{secondNumber}\nThird:NO value.");
 Console.WriteLine("-----------------");
 statistic.AnalyzeNumbers(firstNumber,ref secondNumber,out thirdNumber);
 Console.WriteLine($"Modified Values:\nFirst:{firstNumber}\nSecond:{secondNumber}\nThird:{thirdNumber}.");
