@@ -1,10 +1,13 @@
 public class BankAccount
 {
-    private int _balance;
+    private decimal _balance;
 
-    public BankAccount(int balance)
+    public BankAccount(decimal balance)
     {
-        _balance = balance;
+        if(balance >= 0)
+            _balance = balance;
+        else
+            Console.WriteLine("Balance cannot be negative!");
     }
 
     public void ShowMenu()
@@ -19,7 +22,7 @@ public class BankAccount
             Console.WriteLine("3.Deposit");
             Console.WriteLine("4.Exit");
 
-            int userChoice = Convert.ToInt32(Console.ReadLine());
+            decimal.TryParse(Console.ReadLine(),out decimal userChoice);
             Console.Clear();
             Console.ResetColor();
             switch(userChoice)
@@ -28,11 +31,35 @@ public class BankAccount
                     ShowBalance();
                     break;
                 case 2:
-                    Withdraw();
-                    break;
+                {
+                    Console.WriteLine("How much do you want to withdraw:");
+                    if(decimal.TryParse(Console.ReadLine(), out decimal amount))
+                    {
+                        if(Withdraw(amount))
+                            Console.WriteLine("Withdrawl successful!");
+                        else
+                        {
+                            if(amount > _balance)
+                                Console.WriteLine("[Insufficient balance.]");
+                            else if(amount <= 0)
+                                Console.WriteLine("[Invalid amount.]");
+                        }
+                    }
+                }
+                break;
+
                 case 3:
-                    Deposit();
-                    break;
+                {
+                    Console.WriteLine("How much do you want to deposit:");
+                    if(decimal.TryParse(Console.ReadLine(), out decimal amount))
+                    {
+                        if(Deposit(amount))
+                            Console.WriteLine("Deposit successful!");
+                        else
+                            Console.WriteLine("[Invalid amount.]");
+                    }
+                }
+                break;
                 case 4:
                 {
                     Console.WriteLine("Exiting...");
@@ -46,32 +73,25 @@ public class BankAccount
         }
     }
 
-    public void Withdraw()
+    public bool Withdraw(decimal amount)
     {
-        Console.WriteLine("How much do you want to withdraw:");
-        double amount = Convert.ToDouble(Console.ReadLine());
-        if(amount < _balance && amount > 0.0)
-            _balance -= (int)amount;
-        else
+        if(amount <= _balance && amount > 0)
         {
-            if(amount > _balance)
-            {
-                ShowBalance();
-                Console.WriteLine($"[Balance is not enough to withdraw {amount}.]");
-            }
-            if(amount < 0)
-                Console.WriteLine("[Invalid amount.]");
+            _balance -= amount;
+            return true;
         }
+        return false;
 
     }
-    public void Deposit()
+    public bool Deposit(decimal amount)
     {
-        Console.WriteLine("How much do you want to deposit:");
-        double amount = Convert.ToDouble(Console.ReadLine());
         if(amount > 0)
-            _balance += (int)amount;
+        {
+            _balance += amount;
+            return true;
+        }
         else
-            Console.WriteLine("[Invalid amount.]");
+            return false;
     }
     public void ShowBalance()
     {
