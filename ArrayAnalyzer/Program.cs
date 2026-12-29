@@ -15,7 +15,7 @@ for(int i = 0; i < length; i++)
     Console.Clear();
 }
 
-int max = 0;
+int max = length > 0 ? numbers[0] : 0;
 double average;
 ArrayAnalyzer arrayAnalyzer = new ArrayAnalyzer();
 arrayAnalyzer.AnalyzeArray(numbers,ref max , out average);
@@ -28,7 +28,7 @@ public class ArrayAnalyzer
         int length = numbers.Length;
         if(length != 0)
         {
-            int sum = 0;
+            long sum = 0;
             for(int i = 0; i < length; i++)
             {
                 if(max < numbers[i])
