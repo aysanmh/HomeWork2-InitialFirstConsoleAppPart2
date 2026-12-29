@@ -1,14 +1,14 @@
 ﻿
 int firstNumber,secondNumber,thirdNumber;
 Console.WriteLine("Enter first number:");
-firstNumber = Convert.ToInt32(Console.ReadLine());
+int.TryParse(Console.ReadLine(),out firstNumber);
 
 Console.WriteLine("Enter second number:");
-secondNumber = Convert.ToInt32(Console.ReadLine());
+int.TryParse(Console.ReadLine(), out secondNumber);
 
 
 Statistics statistic = new Statistics();
-Console.WriteLine($"Original Values:\nFirst:{firstNumber}\nSecond:{secondNumber}\nThird:NO value.");
+Console.WriteLine($"Original Values:\nFirst:{firstNumber}\nSecond:{secondNumber}\nThird:No value.");
 Console.WriteLine("-----------------");
 statistic.AnalyzeNumbers(firstNumber,ref secondNumber,out thirdNumber);
 Console.WriteLine($"Modified Values:\nFirst:{firstNumber}\nSecond:{secondNumber}\nThird:{thirdNumber}.");
