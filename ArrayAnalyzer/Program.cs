@@ -1,16 +1,16 @@
 ﻿Console.WriteLine("How many numbers do you want to add:");
-int length = Convert.ToInt32(Console.ReadLine());
+int.TryParse(Console.ReadLine(), out int length);
 while(length < 0)
 {
     Console.WriteLine("Invalid input!How many numbers do you want to add:");
-    length = Convert.ToInt32(Console.ReadLine());
+    int.TryParse(Console.ReadLine(), out length);
     Console.Clear();
 }
 int[] numbers = new int[length];
 for(int i = 0; i < length; i++)
 {
     Console.WriteLine($"Enter number[{i+1}]:");
-    int number =  Convert.ToInt32(Console.ReadLine());
+    int.TryParse(Console.ReadLine(), out int number);
     numbers[i] = number;
     Console.Clear();
 }
